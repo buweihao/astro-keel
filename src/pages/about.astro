@@ -1,0 +1,32 @@
+---
+import Layout from '@layouts/Layout.astro';
+---
+
+<Layout title="关于 | buweihao" description="了解 buweihao 的护肤产品展示与合作定位。">
+  <section class="section">
+    <div class="wrap about">
+      <p class="eyebrow">About</p>
+      <h1>为电商渠道整理一套清晰的护肤产品目录。</h1>
+      <p>buweihao 关注清洁、补水、防晒、抗衰四个高频方向，把客户关心的产品定位、起订量、交付周期、包装方向和渠道场景放在前面。</p>
+      <p>当前站点无后台需求，内容以静态 Astro 构建，适合 Cloudflare Pages 快速部署。</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about {
+    max-width: 880px;
+  }
+
+  h1 {
+    margin: 14px 0 24px;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.05;
+  }
+
+  p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+</style>

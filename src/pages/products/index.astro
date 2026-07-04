@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+
+const products = await getCollection('products');
+---
+
+<Layout title="产品 | buweihao" description="浏览 buweihao 清洁、补水、防晒、抗衰护肤产品。">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Products</p>
+      <h1>产品</h1>
+      <div class="grid">
+        {products.map((product) => (
+          <article>
+            <img src={product.data.image} alt={product.data.title} />
+            <div>
+              <p class="category">{product.data.category}</p>
+              <h2>{product.data.title}</h2>
+              <p class="summary">{product.data.summary}</p>
+              <dl>
+                <div><dt>起订量</dt><dd>{product.data.moq}</dd></div>
+                <div><dt>周期</dt><dd>{product.data.leadTime}</dd></div>
+              </dl>
+              <a class="button secondary" href={`/products/${product.id}/`}>查看详情</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(3rem, 8vw, 6rem);
+  }
+
+  .grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  article {
+    display: grid;
+    gap: 22px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .category {
+    margin: 0;
+    color: var(--sage);
+    font-weight: 900;
+  }
+
+  h2 {
+    margin: 8px 0 0;
+    font-size: 1.55rem;
+  }
+
+  .summary {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-weight: 850;
+  }
+
+  @media (min-width: 820px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    dl {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+<footer class="rule">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>buweihao</strong>
+      <p>清洁、补水、防晒、抗衰护肤产品目录与合作询盘。</p>
+    </div>
+    <div class="links">
+      <a href="mailto:buweihao@qq.com">buweihao@qq.com</a>
+      <a href="https://baidu.com" target="_blank" rel="noreferrer">baidu.com</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: white;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  strong {
+    font-size: 1.1rem;
+  }
+
+  p {
+    max-width: 560px;
+    margin: 10px 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-weight: 800;
+  }
+
+  .links a {
+    color: var(--sage);
+    text-decoration: none;
+  }
+
+  @media (min-width: 760px) {
+    .footer-grid {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>
